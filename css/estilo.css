@@ -2020,3 +2020,68 @@ body.postal .mar__velo { opacity: .55; }
   }
   .aparece { opacity: 1; transform: none; }
 }
+
+
+/* ═══════════════ PULIDA VISUAL (6 dic 2026) ═══════════════
+   Cuatro arreglos que salieron de mirar la web entera de un tirón:
+   1. LEGIBILIDAD. El gris de los textos de apoyo (--tenue y --apagado) sobre
+      el azul noche se leía con esfuerzo, sobre todo en tamaños de .9rem.
+      Suben un punto de luz y de tamaño; el oro y los títulos no se tocan.
+   2. TITULARES EQUILIBRADOS. En el celular el lema dejaba «miente.» solo en la
+      última línea. text-wrap: balance reparte las líneas (y donde el navegador
+      no lo entiende, no pasa nada).
+   3. LAS CARTAS DE «EL JUEGO» TIENEN CARA. Eran seis cajas de texto iguales;
+      ahora cada una lleva el arte del juego que la resume (el atún, la ballena,
+      el cofre, la luna, la sirena, la llave).
+   4. LOS RUMBOS DEJAN VER EL MAR. La rejilla de la portada era casi opaca y
+      tapaba las bestias que se asoman abajo: más transparente y más baja. */
+
+:root {
+  --tenue:   #c2cdd8;
+  --apagado: #93a0ad;
+}
+
+.heroe__lema, .titulo, .subtitulo, .parrafo--grande,
+.carta h3, .tienda h3, .rumbo__nombre, .heroe__plataformas { text-wrap: balance; }
+.parrafo, .carta p, .tienda p { text-wrap: pretty; }
+
+.carta p, .pasos span { font-size: 1.02rem; }
+.bestia figcaption { font-size: .95rem; }
+.mareas__regla { font-size: .94rem; }
+.rumbo__pie { font-size: .84rem; }
+
+/* 3. Cartas con icono */
+.carta--icono { padding-top: 20px; }
+.carta__icono {
+  height: 64px;
+  width: auto;
+  max-width: 130px;
+  object-fit: contain;
+  margin: 0 0 14px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .8))
+          drop-shadow(0 0 18px rgba(201, 162, 39, .12));
+  transition: transform .35s cubic-bezier(.2, .7, .3, 1);
+}
+.carta--icono:hover .carta__icono { transform: translateY(-4px) rotate(-3deg) scale(1.06); }
+
+/* 4. Rumbos más ligeros */
+.rumbo {
+  padding: 12px 12px;
+  background: rgba(4, 9, 16, .58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.rumbo--oro { background: linear-gradient(180deg, rgba(28, 22, 6, .62), rgba(4, 9, 16, .58)); }
+
+/* El distintivo oficial de Google Play (se usa tal cual: las normas de marca
+   no dejan recolorearlo ni recortarle el texto) */
+.insignia-tienda {
+  align-self: flex-start;
+  display: inline-block;
+  line-height: 0;
+  border-radius: 9px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.insignia-tienda img { height: 54px; width: auto; }
+.insignia-tienda:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .55); }
+.insignia-tienda:focus-visible { outline: 2px solid var(--oro-vivo); outline-offset: 4px; }
